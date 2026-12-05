@@ -14,15 +14,39 @@ and forth.
 - Variables: laptop model, start date,
   practice group (all required)
 - Flow: manager approval, then the
-  request closes
+  request closes as Closed Complete
+
+## Screenshots
+![Order form](01-catalog-form.png)
+![Flow](02-flow.png)
+![Closed order](03-ritm-closed.png)
+![Approval](04-approval.png)
+![Update set contents](05-update-set.png)
 
 ## How to test
-1. Import the update set from
-   /update-set
-2. Create two users, one with a manager
-3. Impersonate the requester and order
-4. Impersonate the manager and approve
+1. Import new-attorney-onboarding-v1.xml
+   (Retrieved Update Sets, then
+   Preview and Commit)
+2. Create two users: a manager and a
+   requester whose Manager is set
+3. Give the manager the approver_user
+   role
+4. Impersonate the requester and order
+   the item
+5. Approve the request, and the item
+   closes automatically
+
+## Notes
+Approval was tested by approving the
+record as admin. The flow reacts to
+the approval state, not to who clicks.
+
+## Next version
+- Handle rejected requests
+- Add a catalog task to image the laptop
+- Add an email notification
+- Show an extra field for MacBooks
 
 ## Skills shown
-Service Catalog, Flow Designer,
-approvals, update sets
+Service Catalog, variables, Flow
+Designer, approvals, update sets
